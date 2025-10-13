@@ -1,0 +1,317 @@
+/* Font imports for Bengali - must come first */
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap');
+
+/* সাহেবাবাদ ইসলামিয়া কামিল মাদরাসা - কাস্টম স্টাইল */
+
+/* Islamic color palette */
+:root {
+  --primary-color: #2c5530;
+  --secondary-color: #4a7c59;
+  --accent-color: #d4af37;
+  --islamic-green: #008754;
+  --text-dark: #1a1a1a;
+  --text-light: #666666;
+  --bg-light: #f8f9fa;
+  --white: #ffffff;
+  /* Extended dark palette */
+  --bg-dark: #0f1a12; /* deep green charcoal */
+  --bg-dark-alt: #183022; /* elevated surface */
+  --text-on-dark: #e5f2eb; /* soft near-white */
+  --text-on-dark-muted: #b2c4ba; /* muted text */
+  --accent-on-dark: #f3d269; /* brighter gold for contrast */
+}
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+/* Dark section helpers */
+.dark-section {
+  background: radial-gradient(circle at 20% 20%, rgba(212,175,55,0.09), transparent 55%), var(--bg-dark);
+  color: var(--text-on-dark);
+}
+.dark-section h1, .dark-section h2, .dark-section h3, .dark-section h4, .dark-section h5, .dark-section h6 {
+  color: var(--text-on-dark);
+}
+.dark-section p, .dark-section small, .dark-section li { color: var(--text-on-dark-muted); }
+.dark-surface {
+  background: linear-gradient(145deg, var(--bg-dark-alt), #13251a);
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 4px 18px -4px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04) inset;
+}
+.dark-section a { color: var(--accent-on-dark); }
+.dark-section a:hover { text-decoration: underline; }
+.dark-section a:focus, .dark-section button:focus { outline: 2px solid var(--accent-on-dark); outline-offset: 2px; }
+
+/* Section visual rhythm */
+section.section-padding + section.section-padding {
+  position: relative;
+}
+section.section-padding + section.section-padding::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.08), transparent);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--text-light);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Utility classes */
+.text-islamic-green {
+  color: var(--islamic-green) !important;
+}
+
+.bg-islamic-green {
+  background-color: var(--islamic-green) !important;
+}
+
+.border-islamic-green {
+  border-color: var(--islamic-green) !important;
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Subtle scale hover for feature-card / notice */
+.feature-card, .notice-card {
+  will-change: transform, box-shadow;
+}
+.notice-card {
+  background: linear-gradient(165deg, #ffffff 0%, #fdfdfd 40%, #f5f8f6 100%);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: background 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.notice-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px -5px rgba(0,0,0,0.18);
+  background: linear-gradient(165deg, #ffffff 0%, #fafcfb 50%, #eef6f1 100%);
+}
+
+/* Dark variant for notice card */
+.dark-section .notice-card {
+  background: linear-gradient(160deg, #1d3527 0%, #15281e 60%, #14251c 100%);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.dark-section .notice-card:hover {
+  background: linear-gradient(160deg, #23402f 0%, #1a2f24 60%, #172a21 100%);
+  box-shadow: 0 10px 28px -6px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.04) inset;
+}
+.dark-section .notice-card h6 { color: var(--text-on-dark); }
+.dark-section .notice-card p { color: var(--text-on-dark-muted); }
+.dark-section .notice-card a { color: var(--accent-on-dark); }
+.dark-section .notice-card a:hover { text-decoration: underline; }
+
+/* Glass variant */
+.glass {
+  background: rgba(255,255,255,0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Notice badge color mapping */
+.badge[ng-reflect-ng-class*='admission'], .badge.admission { background: linear-gradient(120deg,#0d6efd,#2563eb); }
+.badge[ng-reflect-ng-class*='exam'], .badge.exam { background: linear-gradient(120deg,#dc3545,#b91c1c); }
+.badge[ng-reflect-ng-class*='general'], .badge.general { background: linear-gradient(120deg,#198754,#0f5132); }
+
+/* Reveal animations */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.19,1,.22,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: .1s; }
+.reveal.delay-2 { transition-delay: .2s; }
+.reveal.delay-3 { transition-delay: .3s; }
+.reveal.delay-4 { transition-delay: .4s; }
+
+/* Smooth shadow utility */
+.shadow-soft { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+
+/* Gradient text utility */
+.text-gradient { background: linear-gradient(90deg,var(--islamic-green),var(--primary-color)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Custom button styles */
+.btn-rounded {
+  border-radius: 50px;
+}
+
+/* Section spacing */
+.section {
+  padding: 5rem 0;
+}
+
+.section-sm {
+  padding: 3rem 0;
+}
+
+/* Navigation enhancements */
+.navbar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* Footer styling */
+.footer-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-color);
+}
+
+/* Form styling */
+.form-floating > .form-control:focus ~ label {
+  color: var(--islamic-green);
+}
+
+.form-floating > .form-control:focus {
+  border-color: var(--islamic-green);
+  box-shadow: 0 0 0 0.25rem rgba(0, 135, 84, 0.15);
+}
+
+/* Card enhancements */
+.card {
+  border: none;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Islamic pattern background */
+.islamic-bg {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(0, 135, 84, 0.1) 0%, transparent 50%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .section {
+    padding: 3rem 0;
+  }
+  
+  .hero-title {
+    font-size: 2rem !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem !important;
+  }
+  
+  .stat-number {
+    font-size: 2rem !important;
+  }
+  
+  .feature-icon {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 1.5rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 6rem 0 4rem !important;
+  }
+  
+  .section-padding {
+    padding: 3rem 0 !important;
+  }
+  
+  .contact-form {
+    padding: 1.5rem !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar, .footer, .btn {
+    display: none !important;
+  }
+  
+  .section {
+    padding: 1rem 0 !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --islamic-green: #004d2f;
+    --primary-color: #1a3d1f;
+    --text-light: #333333;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,593 @@
+<!-- সাহেবাবাদ ইসলামিয়া কামিল মাদ্রাসা ল্যান্ডিং পেজ -->
+<style>
+  :host {
+    --primary-color: #2c5530;
+    --secondary-color: #4a7c59;
+    --accent-color: #d4af37;
+    --text-dark: #1a1a1a;
+    --text-light: #666666;
+    --bg-light: #f8f9fa;
+    --white: #ffffff;
+    --islamic-green: #008754;
+    font-family: 'Hind Siliguri', 'SolaimanLipi', Arial, sans-serif;
+  }
+
+  .hero-section {
+    background: linear-gradient(135deg, var(--islamic-green) 0%, var(--primary-color) 100%);
+    color: white;
+    padding: 8rem 0 6rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0 10 Q25 0 50 10 T100 10 V20 H0 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+    opacity: 0.3;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    margin-bottom: 2rem;
+    opacity: 0.95;
+    line-height: 1.6;
+  }
+
+  .section-padding {
+    padding: 5rem 0;
+  }
+
+  .feature-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-top: 4px solid var(--islamic-green);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  }
+
+  .feature-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--islamic-green), var(--primary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+  }
+
+  .stats-section {
+    background: var(--bg-light);
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--islamic-green);
+    margin-bottom: 0.5rem;
+  }
+
+  .islamic-pattern {
+    background: linear-gradient(45deg, transparent 40%, rgba(212, 175, 55, 0.1) 50%, transparent 60%);
+  }
+
+  .btn-islamic {
+    background: linear-gradient(135deg, var(--islamic-green), var(--primary-color));
+    border: none;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-islamic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    color: white;
+  }
+
+  .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: var(--islamic-green) !important;
+  }
+
+  .contact-form {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .form-control:focus {
+    border-color: var(--islamic-green);
+    box-shadow: 0 0 0 0.2rem rgba(0, 135, 84, 0.25);
+  }
+
+  .footer {
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    padding: 3rem 0 1rem;
+  }
+
+  .footer-brand {
+    color: var(--accent-on-dark);
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  footer p, footer a, footer li, footer span { color: var(--text-on-dark-muted) !important; }
+  footer a:hover { color: var(--accent-on-dark) !important; }
+  .hero-section p, .hero-section .hero-subtitle { color: rgba(255,255,255,0.92); }
+  .hero-section .btn-outline-light { border-color: rgba(255,255,255,0.75); color: #fff; }
+  .hero-section .btn-outline-light:hover { background: rgba(255,255,255,0.15); }
+</style>
+
+<ng-container *ngIf="!isDetailView()">
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand text-success" href="#home" (click)="scrollTo('home', $event)">
+      {{ t('brand') }}
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSection()==='home'" href="#home" (click)="scrollTo('home', $event)">
+            {{ t('nav.home') }}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSection()==='about'" href="#about" (click)="scrollTo('about', $event)">
+            {{ t('nav.about') }}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSection()==='departments'" href="#departments" (click)="scrollTo('departments', $event)">
+            {{ t('nav.departments') }}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSection()==='notices'" href="#notices" (click)="scrollTo('notices', $event)">
+            {{ t('nav.notices') }}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSection()==='features'" href="#features" (click)="scrollTo('features', $event)">
+            {{ t('nav.features') }}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSection()==='contact'" href="#contact" (click)="scrollTo('contact', $event)">
+            {{ t('nav.contact') }}
+          </a>
+        </li>
+        <li class="nav-item dropdown ms-3">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            {{ lang() === 'bn' ? '🇧🇩 বাংলা' : '🇬🇧 English' }}
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" (click)="setLang('bn'); $event.preventDefault()">🇧🇩 বাংলা</a></li>
+            <li><a class="dropdown-item" href="#" (click)="setLang('en'); $event.preventDefault()">🇬🇧 English</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ t('hero.title') }}</h1>
+      <p class="hero-subtitle">{{ t('hero.subtitle') }}</p>
+      <p class="text-light-emphasis fw-semibold mb-4" style="opacity:.85">{{ t('institution.established') }}</p>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <p class="mb-4 fs-5">{{ t('hero.description') }}</p>
+        </div>
+      </div>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="#about" class="btn btn-islamic btn-lg" (click)="scrollTo('about', $event)">
+          {{ t('hero.cta.about') }}
+        </a>
+        <a href="#contact" class="btn btn-outline-light btn-lg">
+          {{ t('hero.cta.contact') }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Notices Section -->
+<section id="notices" class="section-padding bg-light reveal">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2>{{ t('notices.title') }}</h2>
+      <p class="lead">{{ t('notices.subtitle') }}</p>
+    </div>
+    <div class="row g-4">
+      <!-- Notice cards -->
+      <div class="col-lg-3 col-md-4 col-sm-6" *ngFor="let n of notices() | slice:0:4; let i = index">
+        <div class="feature-card notice-card h-100 d-flex flex-column reveal" [ngClass]="'delay-' + (i+1)">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge small text-white" [ngClass]="n.type">{{ t('notices.type.' + n.type) }}</span>
+            <small class="text-muted">{{ n.date }}</small>
+          </div>
+          <h6 class="mb-2" [innerText]="lang()==='bn' ? n.title.bn : n.title.en"></h6>
+          <p class="text-muted small flex-grow-1" [innerText]="lang()==='bn' ? n.summary.bn : n.summary.en"></p>
+          <div class="mt-auto pt-2">
+            <a [routerLink]="['/notice', n.id]" class="text-success small text-decoration-none">{{ t('notices.readMore') }} →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12" *ngIf="notices().length === 0">
+        <div class="alert alert-info mb-0 text-center">{{ t('notices.empty') }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section section-padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">{{ t('stats.students') }}</div>
+          <div class="text-muted">{{ t('stats.studentsLabel') }}</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">{{ t('stats.teachers') }}</div>
+          <div class="text-muted">{{ t('stats.teachersLabel') }}</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">{{ t('stats.years') }}</div>
+          <div class="text-muted">{{ t('stats.yearsLabel') }}</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <div class="stat-number">{{ t('stats.graduates') }}</div>
+          <div class="text-muted">{{ t('stats.graduatesLabel') }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section-padding">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h2 class="mb-4">{{ t('about.title') }}</h2>
+        <p class="lead mb-4">{{ t('about.description') }}</p>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="feature-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">📚</div>
+              <div>
+                <h6 class="mb-1">{{ t('about.feature1.title') }}</h6>
+                <small class="text-muted">{{ t('about.feature1.desc') }}</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="feature-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">🕌</div>
+              <div>
+                <h6 class="mb-1">{{ t('about.feature2.title') }}</h6>
+                <small class="text-muted">{{ t('about.feature2.desc') }}</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="feature-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">👨‍🏫</div>
+              <div>
+                <h6 class="mb-1">{{ t('about.feature3.title') }}</h6>
+                <small class="text-muted">{{ t('about.feature3.desc') }}</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="feature-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">🌟</div>
+              <div>
+                <h6 class="mb-1">{{ t('about.feature4.title') }}</h6>
+                <small class="text-muted">{{ t('about.feature4.desc') }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="islamic-pattern p-5 rounded">
+          <img src="/images/logo.png" alt="Madrasah Building" class="img-fluid rounded shadow">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Departments Section -->
+<section id="departments" class="section-padding bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2>{{ t('departments.title') }}</h2>
+      <p class="lead">{{ t('departments.subtitle') }}</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon">🕌</div>
+          <h5>{{ t('departments.d1.title') }}</h5>
+          <p class="text-muted">{{ t('departments.d1.desc') }}</p>
+          <ul class="list-unstyled small">
+            <li>• {{ t('departments.d1.f1') }}</li>
+            <li>• {{ t('departments.d1.f2') }}</li>
+            <li>• {{ t('departments.d1.f3') }}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h5>{{ t('departments.d2.title') }}</h5>
+          <p class="text-muted">{{ t('departments.d2.desc') }}</p>
+          <ul class="list-unstyled small">
+            <li>• {{ t('departments.d2.f1') }}</li>
+            <li>• {{ t('departments.d2.f2') }}</li>
+            <li>• {{ t('departments.d2.f3') }}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <h5>{{ t('departments.d3.title') }}</h5>
+          <p class="text-muted">{{ t('departments.d3.desc') }}</p>
+          <ul class="list-unstyled small">
+            <li>• {{ t('departments.d3.f1') }}</li>
+            <li>• {{ t('departments.d3.f2') }}</li>
+            <li>• {{ t('departments.d3.f3') }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="section-padding">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2>{{ t('features.title') }}</h2>
+      <p class="lead">{{ t('features.subtitle') }}</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon">📱</div>
+          <h6>{{ t('features.f1.title') }}</h6>
+          <p class="text-muted small">{{ t('features.f1.desc') }}</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon">💳</div>
+          <h6>{{ t('features.f2.title') }}</h6>
+          <p class="text-muted small">{{ t('features.f2.desc') }}</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon">📊</div>
+          <h6>{{ t('features.f3.title') }}</h6>
+          <p class="text-muted small">{{ t('features.f3.desc') }}</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon">🔒</div>
+          <h6>{{ t('features.f4.title') }}</h6>
+          <p class="text-muted small">{{ t('features.f4.desc') }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section-padding bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2>{{ t('contact.title') }}</h2>
+      <p class="lead">{{ t('contact.subtitle') }}</p>
+    </div>
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <div class="contact-form">
+          <form (submit)="onContactSubmit($event)">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">{{ t('contact.name') }}</label>
+                <input type="text" class="form-control" name="name" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">{{ t('contact.phone') }}</label>
+                <input type="tel" class="form-control" name="phone" required>
+              </div>
+              <div class="col-12 mb-3">
+                <label class="form-label">{{ t('contact.email') }}</label>
+                <input type="email" class="form-control" name="email" required>
+              </div>
+              <div class="col-12 mb-3">
+                <label class="form-label">{{ t('contact.subject') }}</label>
+                <select class="form-control" name="subject" required>
+                  <option value="">{{ t('contact.selectSubject') }}</option>
+                  <option value="admission">{{ t('contact.subjects.admission') }}</option>
+                  <option value="academic">{{ t('contact.subjects.academic') }}</option>
+                  <option value="general">{{ t('contact.subjects.general') }}</option>
+                </select>
+              </div>
+              <div class="col-12 mb-4">
+                <label class="form-label">{{ t('contact.message') }}</label>
+                <textarea class="form-control" name="message" rows="5" required></textarea>
+              </div>
+            </div>
+            
+            <div *ngIf="contactStatus()==='success'" class="alert alert-success mb-3">
+              {{ t('contact.sent') }}
+            </div>
+            <div *ngIf="contactStatus()==='error'" class="alert alert-danger mb-3">
+              {{ t('contact.failed') }}
+            </div>
+            
+            <div class="text-center">
+              <button type="submit" class="btn btn-islamic btn-lg" [disabled]="contactStatus()==='sending'">
+                <span *ngIf="contactStatus()==='sending'" class="spinner-border spinner-border-sm me-2"></span>
+                {{ contactStatus()==='sending' ? t('contact.sending') : t('contact.send') }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Contact Info -->
+    <div class="row mt-5 g-4">
+      <div class="col-md-3 col-6 text-center">
+        <div class="feature-icon mb-3">📍</div>
+        <h6 class="mb-1">{{ t('contact.address.title') }}</h6>
+        <p class="text-muted small mb-1">{{ t('contact.address.text') }}</p>
+        <small class="text-success fw-semibold">{{ t('institution.established') }}</small>
+      </div>
+      <div class="col-md-3 col-6 text-center">
+        <div class="feature-icon mb-3">📞</div>
+        <h6 class="mb-1">{{ t('contact.phone.title') }}</h6>
+        <p class="text-muted small mb-1">{{ t('contact.phone.primary') }}</p>
+        <p class="text-muted small mb-0">{{ t('contact.phone.secondary') }}</p>
+      </div>
+      <div class="col-md-3 col-6 text-center">
+        <div class="feature-icon mb-3">🧾</div>
+        <h6 class="mb-1">{{ t('contact.codes.madrasah') }}</h6>
+        <p class="text-muted small mb-1">{{ t('contact.codes.madrasah.value') }}</p>
+        <h6 class="mb-1 mt-2">{{ t('contact.codes.eiin') }}</h6>
+        <p class="text-muted small mb-0">{{ t('contact.codes.eiin.value') }}</p>
+      </div>
+      <div class="col-md-3 col-6 text-center">
+        <div class="feature-icon mb-3">✉️</div>
+        <h6 class="mb-1">{{ t('contact.email.title') }}</h6>
+        <p class="text-muted small mb-1">{{ t('contact.email.text') }}</p>
+        <h6 class="mb-1 mt-2">{{ t('contact.website.title') }}</h6>
+        <p class="text-muted small mb-0">{{ t('contact.website.text') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <div class="footer-brand">{{ t('brand') }}</div>
+        <p class="text-light mb-2">{{ t('footer.description') }}</p>
+        <p class="text-light-emphasis small mb-1">{{ t('footer.established') }}</p>
+        <p class="text-light-emphasis small mb-0">{{ t('contact.website.text') }}</p>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6 mb-4">
+        <h6 class="text-light mb-3">{{ t('footer.quickLinks') }}</h6>
+        <ul class="list-unstyled">
+          <li><a href="#home" class="text-light-emphasis text-decoration-none" (click)="scrollTo('home', $event)">{{ t('nav.home') }}</a></li>
+          <li><a href="#about" class="text-light-emphasis text-decoration-none" (click)="scrollTo('about', $event)">{{ t('nav.about') }}</a></li>
+          <li><a href="#departments" class="text-light-emphasis text-decoration-none" (click)="scrollTo('departments', $event)">{{ t('nav.departments') }}</a></li>
+          <li><a href="#contact" class="text-light-emphasis text-decoration-none" (click)="scrollTo('contact', $event)">{{ t('nav.contact') }}</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4 col-6 mb-4">
+        <h6 class="text-light mb-3">{{ t('footer.departments') }}</h6>
+        <ul class="list-unstyled">
+          <li><span class="text-light-emphasis">{{ t('departments.d1.title') }}</span></li>
+          <li><span class="text-light-emphasis">{{ t('departments.d2.title') }}</span></li>
+          <li><span class="text-light-emphasis">{{ t('departments.d3.title') }}</span></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-5 mb-4">
+        <h6 class="text-light mb-3">{{ t('footer.contact') }}</h6>
+        <ul class="list-unstyled text-light-emphasis small mb-2">
+          <li>{{ t('contact.address.text') }}</li>
+          <li>{{ t('contact.phone.primary') }}, {{ t('contact.phone.secondary') }}</li>
+          <li>{{ t('contact.email.text') }}</li>
+          <li>{{ t('contact.website.text') }}</li>
+        </ul>
+        <ul class="list-inline text-light-emphasis small mb-0">
+          <li class="list-inline-item">{{ t('contact.codes.madrasah') }}: {{ t('contact.codes.madrasah.value') }}</li>
+          <li class="list-inline-item">{{ t('contact.codes.eiin') }}: {{ t('contact.codes.eiin.value') }}</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="my-4 border-secondary">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="text-light-emphasis mb-0">{{ t('footer.copy') }}</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p class="text-light-emphasis mb-0">{{ t('footer.developed') }}</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</ng-container>
+<router-outlet></router-outlet>
